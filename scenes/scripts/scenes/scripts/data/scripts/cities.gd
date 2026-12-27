@@ -41,7 +41,8 @@ func _ready():
         button.text = str(city["id"]) + " - " + str(city["name"]) + " (" + str(city["region"]) + ")"
         button.custom_minimum_size.y = 55
         list.add_child(button)
+        button.pressed.connect(select_city.bind(city["name"]))
 
-        button.pressed.connect(func():
-            title.text = str(city["name"]) + " seçildi"
-        )
+func select_city(city_name):
+    print(city_name + " seçildi")
+    get_tree().change_scene_to_file("res://scenes/world3d.tscn")
