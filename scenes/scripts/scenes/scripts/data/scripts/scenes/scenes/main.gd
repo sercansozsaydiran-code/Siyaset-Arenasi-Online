@@ -9,14 +9,13 @@ func _ready():
 
     var layout = VBoxContainer.new()
     layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    layout.add_theme_constant_override("separation", 10)
-    layout.add_theme_override("separation", 10)
+    layout.add_theme_constant_override("separation", 14)
     add_child(layout)
 
     var title = Label.new()
     title.text = "SIYASET ARENASI ONLINE"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 27)
+    title.add_theme_font_size_override("font_size", 28)
     title.add_theme_color_override("font_color", Color("#e8c56a"))
     layout.add_child(title)
 
@@ -53,4 +52,7 @@ func add_menu_button(parent, button_text, section):
     button.pressed.connect(show_section.bind(section))
 
 func show_section(section):
-    print("Açılacak bölüm: ", section)
+    if section == "career":
+        get_tree().change_scene_to_file("res://scenes/career.tscn")
+    else:
+        print("Bu bölüm henüz geliştirilmedi: " + section)
