@@ -1,3 +1,4 @@
+
 extends Control
 
 func _ready():
@@ -34,13 +35,23 @@ func _ready():
     menu.add_theme_constant_override("separation", 18)
     add_child(menu)
 
-    for item in ["OYUNA BAŞLA", "HESAP OLUŞTUR", "GİRİŞ YAP", "AYARLAR"]:
+    var start_button = Button.new()
+    start_button.text = "OYUNA BAŞLA"
+    start_button.custom_minimum_size = Vector2(0, 72)
+    start_button.add_theme_font_size_override("font_size", 22)
+    menu.add_child(start_button)
+    start_button.pressed.connect(start_game)
+
+    for item in ["HESAP OLUŞTUR", "GİRİŞ YAP", "AYARLAR"]:
         var button = Button.new()
         button.text = item
         button.custom_minimum_size = Vector2(0, 72)
         button.add_theme_font_size_override("font_size", 22)
         menu.add_child(button)
+        button.pressed.connect(show_message.bind(item))
 
-        button.pressed.connect(func():
-            print(item)
-        )
+func start_game():
+    get_tree().change_scene_to_file("res://scenes/cities.tscn")
+
+func show_message(item):
+    print(item, " sistemi henüz geliştirilmedi.")
