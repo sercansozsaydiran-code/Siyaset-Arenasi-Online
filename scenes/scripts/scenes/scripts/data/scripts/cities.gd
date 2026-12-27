@@ -28,17 +28,20 @@ func _ready():
 
     var file = FileAccess.open("res://data/cities.json", FileAccess.READ)
     if file == null:
+        push_error("Şehir dosyası açılamadı")
         return
 
     var data = JSON.parse_string(file.get_as_text())
-    if data == null:
+    if data == null or not data.has("cities"):
+        push_error("Şehir verisi okunamadı")
         return
 
     for city in data["cities"]:
         var button = Button.new()
-        button.text = city["id"] .to_string() + " - " + city["name"] + " (" + city["region"] + ")"
+        button.text = str(city["id"]) + " - " + str(city["name"]) + " (" + str(city["region"]) + ")"
         button.custom_minimum_size.y = 55
         list.add_child(button)
+
         button.pressed.connect(func():
-            title.text = city["name"] + " seçildi"
+            title.text = str(city["name"]) + " seçildi"
         )
