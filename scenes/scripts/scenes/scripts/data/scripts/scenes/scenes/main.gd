@@ -2,56 +2,55 @@
 extends Control
 
 func _ready():
-    var bg = ColorRect.new()
-    bg.color = Color("#101827")
-    bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    add_child(bg)
+    var background = ColorRect.new()
+    background.color = Color("#101827")
+    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    add_child(background)
+
+    var layout = VBoxContainer.new()
+    layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    layout.add_theme_constant_override("separation", 10)
+    layout.add_theme_override("separation", 10)
+    add_child(layout)
 
     var title = Label.new()
     title.text = "SIYASET ARENASI ONLINE"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 32)
-    title.add_theme_color_override("font_color", Color.WHITE)
-    title.anchor_left = 0.05
-    title.anchor_right = 0.95
-    title.anchor_top = 0.16
-    title.anchor_bottom = 0.25
-    add_child(title)
+    title.add_theme_font_size_override("font_size", 27)
+    title.add_theme_color_override("font_color", Color("#e8c56a"))
+    layout.add_child(title)
 
     var slogan = Label.new()
-    slogan.text = "Türkiye'nin geleceğini sen yönet"
+    slogan.text = "TÜRKİYE'NİN GELECEĞİNİ SEN YÖNET"
     slogan.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    slogan.anchor_left = 0.05
-    slogan.anchor_right = 0.95
-    slogan.anchor_top = 0.26
-    slogan.anchor_bottom = 0.32
-    add_child(slogan)
+    layout.add_child(slogan)
+
+    var scroll = ScrollContainer.new()
+    scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    layout.add_child(scroll)
 
     var menu = VBoxContainer.new()
-    menu.anchor_left = 0.12
-    menu.anchor_right = 0.88
-    menu.anchor_top = 0.43
-    menu.anchor_bottom = 0.78
-    menu.add_theme_constant_override("separation", 18)
-    add_child(menu)
+    menu.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    menu.add_theme_constant_override("separation", 12)
+    scroll.add_child(menu)
 
-    var start_button = Button.new()
-    start_button.text = "OYUNA BAŞLA"
-    start_button.custom_minimum_size = Vector2(0, 72)
-    start_button.add_theme_font_size_override("font_size", 22)
-    menu.add_child(start_button)
-    start_button.pressed.connect(start_game)
+    add_menu_button(menu, "SİYASİ KARİYER", "career")
+    add_menu_button(menu, "PARTİ KUR", "party")
+    add_menu_button(menu, "PARTİLERE KATIL", "join")
+    add_menu_button(menu, "TÜRKİYE HARİTASI", "map")
+    add_menu_button(menu, "TBMM", "parliament")
+    add_menu_button(menu, "CUMHURBAŞKANLIĞI", "presidency")
+    add_menu_button(menu, "SEÇİMLER", "elections")
+    add_menu_button(menu, "EKONOMİ", "economy")
+    add_menu_button(menu, "ONLINE OYUNCULAR", "online")
 
-    for item in ["HESAP OLUŞTUR", "GİRİŞ YAP", "AYARLAR"]:
-        var button = Button.new()
-        button.text = item
-        button.custom_minimum_size = Vector2(0, 72)
-        button.add_theme_font_size_override("font_size", 22)
-        menu.add_child(button)
-        button.pressed.connect(show_message.bind(item))
+func add_menu_button(parent, button_text, section):
+    var button = Button.new()
+    button.text = button_text
+    button.custom_minimum_size = Vector2(0, 65)
+    button.add_theme_font_size_override("font_size", 20)
+    parent.add_child(button)
+    button.pressed.connect(show_section.bind(section))
 
-func start_game():
-    get_tree().change_scene_to_file("res://scenes/cities.tscn")
-
-func show_message(item):
-    print(item, " sistemi henüz geliştirilmedi.")
+func show_section(section):
+    print("Açılacak bölüm: ", section)
